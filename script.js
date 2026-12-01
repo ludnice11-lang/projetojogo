@@ -174,16 +174,12 @@ function terminarJogo() {
         document.getElementById("pergunta").textContent = "Você está quase lá! Acerte mais do que errar para ir ao nível 2.";
         botao.textContent = "Tentar de novo";
         botao.onclick = recomecar;
+
+        // Acabou o jogo: mostra o ranking
+        mostrarRanking();
     }
     document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
     caixa.appendChild(botao);
-
-    mostrarRanking();
-
-    // Quem acertou + q errou pode salvar o nome
-    if (pontos > erros) {
-        mostrarCaixaNome();
-    }
 }
 
 // Volta o jogo p/ o início
@@ -416,8 +412,8 @@ function salvarNoRanking(nome) {
         return;
     }
 
-    // Põe o novo resultado na lista
-    let novo = { nome: nome, pontos: pontos };
+    // Põe o novo resultado na lista (soma dos 2 níveis)
+    let novo = { nome: nome, pontos: pontosNivel1 + pontos };
     let ranking = pegarRanking();
     ranking.push(novo);
 
@@ -632,11 +628,36 @@ function proximaForca() {
     }
 }
 
-// Fim do nível 2 (a tela final completa vem na parte 4c)
+// Tela final do jogo
 function terminarNivel2() {
     document.getElementById("palavra").textContent = "";
-    document.getElementById("opcoes").textContent = "";
-    document.getElementById("animal").textContent = "🏆";
-    document.getElementById("pergunta").textContent = "Fim do nível 2!";
-    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
+
+    // Msg de acordo c/ o resultado do nível 2
+    if (pontos > erros) {
+        document.getElementById("animal").textContent = "🏆";
+        document.getElementById("pergunta").textContent = "Parabéns, você terminou o jogo!";
+    } else {
+        document.getElementById("animal").textContent = "💪";
+        document.getElementById("pergunta").textContent = "Você chegou ao fim! Vamos tentar de novo?";
+    }
+
+    // Pontos de cada nível e o total
+    let total = pontosNivel1 + pontos;
+    document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontos + " | Total: " + total;
+
+    // Botão p/ jogar td de novo
+    let caixa = document.getElementById("opcoes");
+    caixa.textContent = "";
+    let botao = document.createElement("button");
+    botao.textContent = "Jogar de novo";
+    botao.className = "botao-recomecar";
+    botao.onclick = recomecar;
+    caixa.appendChild(botao);
+
+    mostrarRanking();
+
+    // Quem acertou + q errou no nível 2 pode salvar o nome
+    if (pontos > erros) {
+        mostrarCaixaNome();
+    }
 }
