@@ -492,11 +492,20 @@ let indice2 = 0;
 // Letras q a criança já escolheu, em ordem
 let escolhidas = [];
 
+// Pontos do nível 1, guardados p/ o ranking
+let pontosNivel1 = 0;
+
 // Começa o nível 2 do 1º animal
 function iniciarNivel2() {
     // Tira a caixinha do nome e o ranking do nível 1
     document.getElementById("caixa-nome").textContent = "";
     document.getElementById("ranking").textContent = "";
+
+    // Guarda os pontos do nível 1 e zera o placar
+    pontosNivel1 = pontos;
+    pontos = 0;
+    erros = 0;
+    atualizarPlacar();
 
     indice2 = 0;
     mostrarForca();
@@ -506,8 +515,9 @@ function iniciarNivel2() {
 function mostrarForca() {
     let animal = animais2[indice2];
 
-    // Animal novo: começa sem nenhuma letra
+    // Animal novo: começa sem nenhuma letra e libera os cliques
     escolhidas = [];
+    podeResponder = true;
 
     document.getElementById("animal").textContent = animal.emoji;
     document.getElementById("pergunta").textContent = "Complete o nome do animal:";
@@ -559,8 +569,8 @@ function mostrarPalavra() {
 
 // Clicou numa letra: põe no 1º tracinho vz
 function escolherLetra(letra) {
-    // Ñ tem + tracinho: ignora
-    if (montarPalavra().includes("_") === false) {
+    // Já respondeu ou ñ tem + tracinho: ignora
+    if (podeResponder === false || montarPalavra().includes("_") === false) {
         return;
     }
     escolhidas.push(letra);
@@ -569,12 +579,21 @@ function escolherLetra(letra) {
 
 // Tira a última letra escolhida
 function apagarLetra() {
+    // Já respondeu: ignora
+    if (podeResponder === false) {
+        return;
+    }
     escolhidas.pop();
     mostrarPalavra();
 }
 
 // Confere o nome qdo clica em OK
 function conferirForca() {
+    // Já respondeu: ignora
+    if (podeResponder === false) {
+        return;
+    }
+
     let animal = animais2[indice2];
     let palavra = montarPalavra();
 
@@ -584,9 +603,40 @@ function conferirForca() {
         return;
     }
 
+    // Só 1 chance: bloqueia os cliques
+    podeResponder = false;
+
     if (palavra === animal.nome) {
+        // Acertou: +1 ponto
+        pontos = pontos + 1;
         document.getElementById("mensagem").textContent = animal.nome + " - Muito bem!";
     } else {
-        document.getElementById("mensagem").textContent = "Não é isso. Apague e tente de novo!";
+        // Errou: +1 erro e mostra o nome certo
+        erros = erros + 1;
+        document.getElementById("mensagem").textContent = "O certo é " + animal.nome;
     }
+
+    // Atualiza o placar e espera 2 seg
+    atualizarPlacar();
+    esperaProximo = setTimeout(proximaForca, 2000);
+}
+
+// Vai p/ o próximo animal ou termina o nível 2
+function proximaForca() {
+    indice2 = indice2 + 1;
+
+    if (indice2 < animais2.length) {
+        mostrarForca();
+    } else {
+        terminarNivel2();
+    }
+}
+
+// Fim do nível 2 (a tela final completa vem na parte 4c)
+function terminarNivel2() {
+    document.getElementById("palavra").textContent = "";
+    document.getElementById("opcoes").textContent = "";
+    document.getElementById("animal").textContent = "🏆";
+    document.getElementById("pergunta").textContent = "Fim do nível 2!";
+    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
 }
