@@ -58,12 +58,12 @@ let jogando = false;
 // Se tá pausado
 let emPausa = false;
 
-// Devolve uma cópia da lista c/ as letras misturadas
+// Devolve uma cópia da lista misturada (serve p/ letras e animais)
 function misturar(lista) {
     // Copia p/ ñ bagunçar a lista original
     let copia = lista.slice();
 
-    // Do fim p/ o começo: sorteia uma posição e troca as 2 letras de lugar
+    // Do fim p/ o começo: sorteia uma posição e troca os 2 itens de lugar
     for (let i = copia.length - 1; i > 0; i--) {
         let sorteada = Math.floor(Math.random() * (i + 1));
         let guarda = copia[i];
@@ -253,6 +253,9 @@ function telaInicial() {
 // Começa a partida
 function iniciarJogo() {
     jogando = true;
+
+    // Mistura a ordem dos animais a cada partida
+    animais = misturar(animais);
 
     // Mostra o botão de pausar
     let botao = document.getElementById("botao-pausar");
@@ -520,6 +523,9 @@ function iniciarNivel2() {
     pontos = 0;
     erros = 0;
     atualizarPlacar();
+
+    // Mistura a ordem dos animais do nível 2
+    animais2 = misturar(animais2);
 
     indice2 = 0;
     mostrarForca();
