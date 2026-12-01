@@ -16,6 +16,8 @@ let animais = [
 // Nível 2 (forca). No modelo, cada _ é 1 letra q falta
 let animais2 = [
     { emoji: "🐒", nome: "MACACO", modelo: "MA__CO", opcoes: ["C", "A", "E", "R"] },
+    { emoji: "🦓", nome: "ZEBRA", modelo: "Z_B_A", opcoes: ["E", "R", "I", "L"] },
+    { emoji: "🐔", nome: "GALINHA", modelo: "GA_IN_A", opcoes: ["L", "H", "N", "R"] },
     { emoji: "🦒", nome: "GIRAFA", modelo: "GI_A_A", opcoes: ["R", "F", "L", "T"] },
     { emoji: "🐊", nome: "JACARÉ", modelo: "JA_A_É", opcoes: ["C", "R", "S", "L"] },
     { emoji: "🦅", nome: "GAVIÃO", modelo: "G_VIÃ_", opcoes: ["A", "O", "E", "U"] },
@@ -24,7 +26,8 @@ let animais2 = [
     { emoji: "🦗", nome: "GAFANHOTO", modelo: "GA_AN_OTO", opcoes: ["F", "H", "V", "N"] },
     { emoji: "🦛", nome: "HIPOPÓTAMO", modelo: "HI_O_ÓTA_O", opcoes: ["P", "M", "B", "N"] },
     { emoji: "🦏", nome: "RINOCERONTE", modelo: "RI_OCE_ON_E", opcoes: ["N", "R", "T", "M", "D"] },
-    { emoji: "🐆", nome: "ONÇA-PINTADA", modelo: "ONÇA-_IN_A_A", opcoes: ["P", "T", "D", "B"] }
+    { emoji: "🐆", nome: "ONÇA-PINTADA", modelo: "ONÇA-_IN_A_A", opcoes: ["P", "T", "D", "B"] },
+    { emoji: "🦥", nome: "BICHO-PREGUIÇA", modelo: "BI_HO-P_E_UIÇA", opcoes: ["C", "R", "G", "S", "L"] }
 ];
 
 // Posição do animal atual (começa no 0)
