@@ -485,23 +485,94 @@ window.addEventListener("blur", sairDaJanela);
 // Posição do animal atual no nível 2
 let indice2 = 0;
 
+// Letras q a criança já escolheu, em ordem
+let escolhidas = [];
+
 // Mostra o nome c/ tracinhos e as letras
 function mostrarForca() {
     let animal = animais2[indice2];
 
+    // Animal novo: começa sem nenhuma letra
+    escolhidas = [];
+
     document.getElementById("animal").textContent = animal.emoji;
     document.getElementById("pergunta").textContent = "Complete o nome do animal:";
     document.getElementById("mensagem").textContent = "";
+    mostrarPalavra();
 
-    // Separa as letras c/ espaço: "MA__CO" vira "M A _ _ C O"
-    document.getElementById("palavra").textContent = animal.modelo.split("").join(" ");
-
-    // 1 botão p/ cada letra (o clique vem na parte 3)
+    // 1 botão p/ cada letra
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
     for (let letra of animal.opcoes) {
         let botao = document.createElement("button");
         botao.textContent = letra;
+        botao.onclick = function () {
+            escolherLetra(letra);
+        };
         caixa.appendChild(botao);
+    }
+
+    // Pula linha p/ o Apagar e o OK ficarem embaixo
+    caixa.appendChild(document.createElement("br"));
+
+    let botaoApagar = document.createElement("button");
+    botaoApagar.textContent = "Apagar";
+    botaoApagar.className = "botao-recomecar";
+    botaoApagar.onclick = apagarLetra;
+    caixa.appendChild(botaoApagar);
+
+    let botaoOk = document.createElement("button");
+    botaoOk.textContent = "OK";
+    botaoOk.className = "botao-recomecar";
+    botaoOk.onclick = conferirForca;
+    caixa.appendChild(botaoOk);
+}
+
+// Monta o nome trocando cada _ por 1 letra escolhida
+function montarPalavra() {
+    let palavra = animais2[indice2].modelo;
+    for (let letra of escolhidas) {
+        // replace troca só o 1º _ q achar
+        palavra = palavra.replace("_", letra);
+    }
+    return palavra;
+}
+
+// Escreve o nome na tela. Ex: "MA__CO" vira "M A _ _ C O"
+function mostrarPalavra() {
+    document.getElementById("palavra").textContent = montarPalavra().split("").join(" ");
+}
+
+// Clicou numa letra: põe no 1º tracinho vz
+function escolherLetra(letra) {
+    // Ñ tem + tracinho: ignora
+    if (montarPalavra().includes("_") === false) {
+        return;
+    }
+    escolhidas.push(letra);
+    mostrarPalavra();
+}
+
+// Tira a última letra escolhida
+function apagarLetra() {
+    escolhidas.pop();
+    mostrarPalavra();
+}
+
+// Confere o nome qdo clica em OK
+function conferirForca() {
+    let animal = animais2[indice2];
+    let palavra = montarPalavra();
+
+    // Ainda tem tracinho: avisa
+    if (palavra.includes("_")) {
+        document.getElementById("mensagem").textContent = "Ainda falta letra!";
+        return;
+    }
+
+    if (palavra === animal.nome) {
+        document.getElementById("mensagem").textContent = animal.nome + " - Muito bem!";
+    } else {
+        document.getElementById("mensagem").textContent = "Não é isso. Apague e tente de novo!";
     }
 }
