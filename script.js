@@ -479,3 +479,29 @@ function zerarRanking() {
 
 // Saiu da janela: volta p/ o início
 window.addEventListener("blur", sairDaJanela);
+
+// ---------- Nível 2 (forca) ----------
+
+// Posição do animal atual no nível 2
+let indice2 = 0;
+
+// Mostra o nome c/ tracinhos e as letras
+function mostrarForca() {
+    let animal = animais2[indice2];
+
+    document.getElementById("animal").textContent = animal.emoji;
+    document.getElementById("pergunta").textContent = "Complete o nome do animal:";
+    document.getElementById("mensagem").textContent = "";
+
+    // Separa as letras c/ espaço: "MA__CO" vira "M A _ _ C O"
+    document.getElementById("palavra").textContent = animal.modelo.split("").join(" ");
+
+    // 1 botão p/ cada letra (o clique vem na parte 3)
+    let caixa = document.getElementById("opcoes");
+    caixa.textContent = "";
+    for (let letra of animal.opcoes) {
+        let botao = document.createElement("button");
+        botao.textContent = letra;
+        caixa.appendChild(botao);
+    }
+}

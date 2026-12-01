@@ -56,6 +56,12 @@ p {
     font-size: 20px;
 }
 
+/* Nome c/ tracinhos (nível 2) */
+#palavra {
+    font-size: 30px;
+    font-weight: bold;
+}
+
 /* Botões das letras */
 button {
     font-size: 30px;
