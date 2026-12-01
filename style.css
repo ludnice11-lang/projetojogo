@@ -60,6 +60,8 @@ p {
 #palavra {
     font-size: 30px;
     font-weight: bold;
+    /* Ñ deixa o nome quebrar em 2 linhas */
+    white-space: nowrap;
 }
 
 /* Botões das letras */

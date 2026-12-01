@@ -584,7 +584,18 @@ function montarPalavra() {
 
 // Escreve o nome na tela. Ex: "MA__CO" vira "M A _ _ C O"
 function mostrarPalavra() {
-    document.getElementById("palavra").textContent = montarPalavra().split("").join(" ");
+    let area = document.getElementById("palavra");
+    area.textContent = montarPalavra().split("").join(" ");
+
+    // Começa no tamanho normal
+    let tamanhoLetra = 30;
+    area.style.fontSize = tamanhoLetra + "px";
+
+    // Nome ñ cabe na linha: diminui 1px até caber
+    while (area.scrollWidth > area.clientWidth && tamanhoLetra > 12) {
+        tamanhoLetra = tamanhoLetra - 1;
+        area.style.fontSize = tamanhoLetra + "px";
+    }
 }
 
 // Clicou numa letra: põe no 1º tracinho vz
