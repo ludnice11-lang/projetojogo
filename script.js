@@ -156,25 +156,26 @@ function terminarJogo() {
     document.getElementById("botao-pausar").hidden = true;
     document.getElementById("tempo").textContent = "";
 
-    // Msg final de acordo c/ o resultado
-    if (pontos > erros) {
-        // + acertos q erros
-        document.getElementById("animal").textContent = "🏆";
-        document.getElementById("pergunta").textContent = "Parabéns, você conseguiu! Vamos tentar novamente?";
-    } else {
-        // + erros ou empate
-        document.getElementById("animal").textContent = "💪";
-        document.getElementById("pergunta").textContent = "Você está quase lá! Vamos tentar de novo?";
-    }
-    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
-
-    // Botão p/ jogar de novo
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
     let botao = document.createElement("button");
-    botao.textContent = "Tentar de novo";
     botao.className = "botao-recomecar";
-    botao.onclick = recomecar;
+
+    // Msg e botão de acordo c/ o resultado
+    if (pontos > erros) {
+        // + acertos q erros: passou p/ o nível 2
+        document.getElementById("animal").textContent = "🏆";
+        document.getElementById("pergunta").textContent = "Parabéns, você passou para o nível 2!";
+        botao.textContent = "Ir para o nível 2";
+        botao.onclick = iniciarNivel2;
+    } else {
+        // + erros ou empate: joga o nível 1 de novo
+        document.getElementById("animal").textContent = "💪";
+        document.getElementById("pergunta").textContent = "Você está quase lá! Acerte mais do que errar para ir ao nível 2.";
+        botao.textContent = "Tentar de novo";
+        botao.onclick = recomecar;
+    }
+    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
     caixa.appendChild(botao);
 
     mostrarRanking();
@@ -213,7 +214,7 @@ function telaInicial() {
 
     // Limpa os textos e esconde o pausar
     document.getElementById("tempo").textContent = "";
-    document.getElementById("mensagem").textContent = "";
+    document.getElementById("palavra").textContent = "";
     document.getElementById("caixa-nome").textContent = "";
     document.getElementById("ranking").textContent = "";
     document.getElementById("botao-pausar").hidden = true;
@@ -221,6 +222,9 @@ function telaInicial() {
     // Convite p/ jogar
     document.getElementById("animal").textContent = "🔤";
     document.getElementById("pergunta").textContent = "Vamos jogar? Clique em Iniciar!";
+
+    // Regra p/ passar de nível
+    document.getElementById("mensagem").textContent = "Acerte mais do que errar para ir ao nível 2!";
 
     // Botão de iniciar
     let caixa = document.getElementById("opcoes");
@@ -487,6 +491,16 @@ let indice2 = 0;
 
 // Letras q a criança já escolheu, em ordem
 let escolhidas = [];
+
+// Começa o nível 2 do 1º animal
+function iniciarNivel2() {
+    // Tira a caixinha do nome e o ranking do nível 1
+    document.getElementById("caixa-nome").textContent = "";
+    document.getElementById("ranking").textContent = "";
+
+    indice2 = 0;
+    mostrarForca();
+}
 
 // Mostra o nome c/ tracinhos e as letras
 function mostrarForca() {
