@@ -55,6 +55,21 @@ let jogando = false;
 // Se tá pausado
 let emPausa = false;
 
+// Devolve uma cópia da lista c/ as letras misturadas
+function misturar(lista) {
+    // Copia p/ ñ bagunçar a lista original
+    let copia = lista.slice();
+
+    // Do fim p/ o começo: sorteia uma posição e troca as 2 letras de lugar
+    for (let i = copia.length - 1; i > 0; i--) {
+        let sorteada = Math.floor(Math.random() * (i + 1));
+        let guarda = copia[i];
+        copia[i] = copia[sorteada];
+        copia[sorteada] = guarda;
+    }
+    return copia;
+}
+
 // Mostra o animal atual
 function mostrarPergunta() {
     let animal = animais[indice];
@@ -68,8 +83,8 @@ function mostrarPergunta() {
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
 
-    // Cria 1 botão p/ cada letra
-    for (let letra of animal.opcoes) {
+    // Cria 1 botão p/ cada letra, misturadas
+    for (let letra of misturar(animal.opcoes)) {
         let botao = document.createElement("button");
         botao.textContent = letra;
         botao.onclick = function () {
@@ -520,10 +535,10 @@ function mostrarForca() {
     document.getElementById("mensagem").textContent = "";
     mostrarPalavra();
 
-    // 1 botão p/ cada letra
+    // 1 botão p/ cada letra, misturadas
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
-    for (let letra of animal.opcoes) {
+    for (let letra of misturar(animal.opcoes)) {
         let botao = document.createElement("button");
         botao.textContent = letra;
         botao.onclick = function () {
