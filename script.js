@@ -64,10 +64,49 @@ let erros = 0;
 // Se pode clicar nas letras agora
 let podeResponder = true;
 
-// Música de fundo: repete sem parar e baixinha (volume vai de 0 a 1)
-let musica = new Audio("sons/musica.mp3");
-musica.loop = true;
-musica.volume = 0.3;
+// "Mesa de som" do navegador p/ jogos (Web Audio).
+// Assim o telemóvel ñ trata a música como playlist e ñ mostra o controle de play
+let mesaDeSom = null;
+
+// Toca a música de fundo, ou continua de onde parou
+async function tocarMusica() {
+    // Já foi criada: só continua
+    if (mesaDeSom !== null) {
+        mesaDeSom.resume();
+        return;
+    }
+
+    mesaDeSom = new AudioContext();
+
+    // Baixa o arquivo e transforma em som (await = espera terminar)
+    let resposta = await fetch("sons/musica.mp3");
+    let dados = await resposta.arrayBuffer();
+    let som = await mesaDeSom.decodeAudioData(dados);
+
+    // Volume baixinho (vai de 0 a 1)
+    let volume = mesaDeSom.createGain();
+    volume.gain.value = 0.3;
+    volume.connect(mesaDeSom.destination);
+
+    // Toca repetindo sem parar
+    let fonte = mesaDeSom.createBufferSource();
+    fonte.buffer = som;
+    fonte.loop = true;
+    fonte.connect(volume);
+    fonte.start();
+}
+
+// Pausa a música
+function pausarMusica() {
+    if (mesaDeSom !== null) {
+        mesaDeSom.suspend();
+    }
+}
+
+// Diz se a música tá tocando agora
+function musicaTocando() {
+    return mesaDeSom !== null && mesaDeSom.state === "running";
+}
 
 // Nível q a criança tá jogando (1, 2 ou 3)
 let nivel = 1;
@@ -251,9 +290,10 @@ function recomecar() {
 
 // Tela inicial, espera clicar em Iniciar
 function telaInicial() {
-    // Para o cronômetro e a espera
+    // Para o cronômetro, a espera e a música
     clearInterval(cronometro);
     clearTimeout(esperaProximo);
+    pausarMusica();
 
     // Zera td
     jogando = false;
@@ -296,7 +336,7 @@ function iniciarJogo() {
     tempoLimite = 10;
 
     // Toca a música (o navegador só deixa dps de um clique, por isso fica aqui)
-    musica.play();
+    tocarMusica();
 
     // Mistura a ordem dos animais a cada partida
     animais = misturar(animais);
@@ -546,6 +586,20 @@ function zerarRanking() {
 
 // Saiu da janela: volta p/ o início
 window.addEventListener("blur", sairDaJanela);
+
+// Se a música tava tocando qdo a pessoa saiu da pág
+let tocavaAntes = false;
+
+// Saiu da pág (trocou de app, bloqueou o telemóvel...): pausa a música.
+// Voltou: continua, se tava tocando
+document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+        tocavaAntes = musicaTocando();
+        pausarMusica();
+    } else if (tocavaAntes === true) {
+        tocarMusica();
+    }
+});
 
 // ---------- Nível 2 (forca) ----------
 
