@@ -270,7 +270,7 @@ function telaInicial() {
     document.getElementById("pergunta").textContent = "Vamos jogar? Clique em Iniciar!";
 
     // Regra p/ passar de nível
-    document.getElementById("mensagem").textContent = "Acerte mais do que errar para ir ao nível 2!";
+    document.getElementById("mensagem").textContent = "Acerte mais do que errar para passar de nível!";
 
     // Botão de iniciar
     let caixa = document.getElementById("opcoes");
@@ -471,8 +471,8 @@ function salvarNoRanking(nome) {
         return;
     }
 
-    // Põe o novo resultado na lista (soma dos 2 níveis)
-    let novo = { nome: nome, pontos: pontosNivel1 + pontos };
+    // Põe o novo resultado na lista (soma dos 3 níveis)
+    let novo = { nome: nome, pontos: pontosNivel1 + pontosNivel2 + pontos };
     let ranking = pegarRanking();
     ranking.push(novo);
 
@@ -705,38 +705,35 @@ function proximaForca() {
     }
 }
 
-// Tela final do jogo
+// Fim do nível 2: passa p/ o nível 3 ou acaba o jogo
 function terminarNivel2() {
     document.getElementById("palavra").textContent = "";
 
-    // Msg de acordo c/ o resultado do nível 2
-    if (pontos > erros) {
-        document.getElementById("animal").textContent = "🏆";
-        document.getElementById("pergunta").textContent = "Parabéns, você terminou o jogo!";
-    } else {
-        document.getElementById("animal").textContent = "💪";
-        document.getElementById("pergunta").textContent = "Você chegou ao fim! Vamos tentar de novo?";
-    }
-
-    // Pontos de cada nível e o total
-    let total = pontosNivel1 + pontos;
-    document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontos + " | Total: " + total;
-
-    // Botão p/ jogar td de novo
     let caixa = document.getElementById("opcoes");
     caixa.textContent = "";
     let botao = document.createElement("button");
-    botao.textContent = "Jogar de novo";
     botao.className = "botao-recomecar";
-    botao.onclick = recomecar;
-    caixa.appendChild(botao);
 
-    mostrarRanking();
-
-    // Quem acertou + q errou no nível 2 pode salvar o nome
     if (pontos > erros) {
-        mostrarCaixaNome();
+        // + acertos q erros: passou p/ o nível 3
+        document.getElementById("animal").textContent = "🏆";
+        document.getElementById("pergunta").textContent = "Parabéns, você passou para o nível 3!";
+        document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
+        botao.textContent = "Ir para o nível 3";
+        botao.onclick = iniciarNivel3;
+    } else {
+        // + erros ou empate: acaba o jogo
+        document.getElementById("animal").textContent = "💪";
+        document.getElementById("pergunta").textContent = "Você está quase lá! Acerte mais do que errar para ir ao nível 3.";
+        let total = pontosNivel1 + pontos;
+        document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontos + " | Total: " + total;
+        botao.textContent = "Jogar de novo";
+        botao.onclick = recomecar;
+
+        // Acabou o jogo: mostra o ranking
+        mostrarRanking();
     }
+    caixa.appendChild(botao);
 }
 
 // ---------- Nível 3 (frases) ----------
@@ -744,9 +741,18 @@ function terminarNivel2() {
 // Posição da frase atual no nível 3
 let indice3 = 0;
 
+// Pontos do nível 2, guardados p/ o ranking
+let pontosNivel2 = 0;
+
 // Começa o nível 3 da 1ª frase
 function iniciarNivel3() {
     jogando = true;
+
+    // Guarda os pontos do nível 2 e zera o placar
+    pontosNivel2 = pontos;
+    pontos = 0;
+    erros = 0;
+    atualizarPlacar();
 
     // Nível 3: 15 seg p/ ler a frase
     nivel = 3;
@@ -841,15 +847,40 @@ function proximaFrase() {
     }
 }
 
-// Fim do nível 3 (a tela final completa vem na 3e)
+// Tela final do jogo
 function terminarNivel3() {
     // Acabou: esconde o pausar e limpa o tempo
     jogando = false;
     document.getElementById("botao-pausar").hidden = true;
     document.getElementById("tempo").textContent = "";
-
     document.getElementById("palavra").textContent = "";
-    document.getElementById("animal").textContent = "🏆";
-    document.getElementById("pergunta").textContent = "Fim do nível 3!";
-    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
+
+    // Msg de acordo c/ o resultado do nível 3
+    if (pontos > erros) {
+        document.getElementById("animal").textContent = "🏆";
+        document.getElementById("pergunta").textContent = "Parabéns, você terminou o jogo!";
+    } else {
+        document.getElementById("animal").textContent = "💪";
+        document.getElementById("pergunta").textContent = "Você chegou ao fim! Vamos tentar de novo?";
+    }
+
+    // Pontos de cada nível e o total
+    let total = pontosNivel1 + pontosNivel2 + pontos;
+    document.getElementById("mensagem").textContent = "Nível 1: " + pontosNivel1 + " | Nível 2: " + pontosNivel2 + " | Nível 3: " + pontos + " | Total: " + total;
+
+    // Botão p/ jogar td de novo
+    let caixa = document.getElementById("opcoes");
+    caixa.textContent = "";
+    let botao = document.createElement("button");
+    botao.textContent = "Jogar de novo";
+    botao.className = "botao-recomecar";
+    botao.onclick = recomecar;
+    caixa.appendChild(botao);
+
+    mostrarRanking();
+
+    // Quem acertou + q errou no nível 3 pode salvar o nome
+    if (pontos > erros) {
+        mostrarCaixaNome();
+    }
 }
