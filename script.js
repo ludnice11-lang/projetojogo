@@ -64,6 +64,11 @@ let erros = 0;
 // Se pode clicar nas letras agora
 let podeResponder = true;
 
+// Música de fundo: repete sem parar e baixinha (volume vai de 0 a 1)
+let musica = new Audio("sons/musica.mp3");
+musica.loop = true;
+musica.volume = 0.3;
+
 // Nível q a criança tá jogando (1, 2 ou 3)
 let nivel = 1;
 
@@ -289,6 +294,9 @@ function iniciarJogo() {
     // Nível 1: 10 seg p/ cada animal
     nivel = 1;
     tempoLimite = 10;
+
+    // Toca a música (o navegador só deixa dps de um clique, por isso fica aqui)
+    musica.play();
 
     // Mistura a ordem dos animais a cada partida
     animais = misturar(animais);
