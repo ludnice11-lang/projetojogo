@@ -83,6 +83,20 @@ button:hover {
     background-color: #388e3c;
 }
 
+/* Figuras do nível 3 */
+.botao-figura {
+    font-size: 40px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+    border: 3px solid #4caf50;
+}
+
+/* Cor qdo passa o mouse na figura */
+.botao-figura:hover {
+    background-color: #c8e6c9;
+}
+
 /* Msg de acerto ou erro */
 #mensagem {
     font-size: 18px;

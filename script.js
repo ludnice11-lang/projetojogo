@@ -610,12 +610,16 @@ function montarPalavra() {
 function mostrarPalavra() {
     let area = document.getElementById("palavra");
     area.textContent = montarPalavra().split("").join(" ");
+    caberNaLinha(area);
+}
 
+// Diminui a letra até o texto caber numa linha só (nível 2 e 3)
+function caberNaLinha(area) {
     // Começa no tamanho normal
     let tamanhoLetra = 30;
     area.style.fontSize = tamanhoLetra + "px";
 
-    // Nome ñ cabe na linha: diminui 1px até caber
+    // Ñ cabe: diminui 1px até caber
     while (area.scrollWidth > area.clientWidth && tamanhoLetra > 12) {
         tamanhoLetra = tamanhoLetra - 1;
         area.style.fontSize = tamanhoLetra + "px";
@@ -718,5 +722,34 @@ function terminarNivel2() {
     // Quem acertou + q errou no nível 2 pode salvar o nome
     if (pontos > erros) {
         mostrarCaixaNome();
+    }
+}
+
+// ---------- Nível 3 (frases) ----------
+
+// Posição da frase atual no nível 3
+let indice3 = 0;
+
+// Mostra a frase c/ a linha e as 3 figuras em cima
+function mostrarFrase() {
+    let item = frases[indice3];
+
+    document.getElementById("pergunta").textContent = "Qual figura completa a frase?";
+    document.getElementById("mensagem").textContent = "";
+    document.getElementById("opcoes").textContent = "";
+
+    // Frase c/ a linha, sempre numa linha só
+    let area = document.getElementById("palavra");
+    area.textContent = item.frase;
+    caberNaLinha(area);
+
+    // Figuras em cima, no lugar do desenho do animal (o clique vem na 3c)
+    let caixa = document.getElementById("animal");
+    caixa.textContent = "";
+    for (let opcao of misturar(item.opcoes)) {
+        let botao = document.createElement("button");
+        botao.textContent = opcao.emoji;
+        botao.className = "botao-figura";
+        caixa.appendChild(botao);
     }
 }
