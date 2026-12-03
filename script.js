@@ -64,6 +64,9 @@ let erros = 0;
 // Se pode clicar nas letras agora
 let podeResponder = true;
 
+// Nível q a criança tá jogando (1, 2 ou 3)
+let nivel = 1;
+
 // Tempo p/ responder (seg)
 let tempoLimite = 10;
 
@@ -145,10 +148,15 @@ function contarTempo() {
 
         erros = erros + 1;
         atualizarPlacar();
-        document.getElementById("mensagem").textContent = "O tempo acabou! Era a letra " + animais[indice].letra + " de " + animais[indice].nome;
 
-        // Espera 2 seg e vai p/ o próximo
-        esperaProximo = setTimeout(proximaPergunta, 2000);
+        // Mostra a resposta certa e espera 2 seg, de acordo c/ o nível
+        if (nivel === 3) {
+            document.getElementById("mensagem").textContent = "O tempo acabou! Era " + frases[indice3].resposta;
+            esperaProximo = setTimeout(proximaFrase, 2000);
+        } else {
+            document.getElementById("mensagem").textContent = "O tempo acabou! Era a letra " + animais[indice].letra + " de " + animais[indice].nome;
+            esperaProximo = setTimeout(proximaPergunta, 2000);
+        }
     }
 }
 
@@ -278,6 +286,10 @@ function telaInicial() {
 function iniciarJogo() {
     jogando = true;
 
+    // Nível 1: 10 seg p/ cada animal
+    nivel = 1;
+    tempoLimite = 10;
+
     // Mistura a ordem dos animais a cada partida
     animais = misturar(animais);
 
@@ -309,6 +321,8 @@ function alternarPausa() {
         // Pergunta aberta: volta o tempo. Já respondeu: vai p/ o próximo
         if (podeResponder === true) {
             cronometro = setInterval(contarTempo, 1000);
+        } else if (nivel === 3) {
+            esperaProximo = setTimeout(proximaFrase, 2000);
         } else {
             esperaProximo = setTimeout(proximaPergunta, 2000);
         }
@@ -730,6 +744,26 @@ function terminarNivel2() {
 // Posição da frase atual no nível 3
 let indice3 = 0;
 
+// Começa o nível 3 da 1ª frase
+function iniciarNivel3() {
+    jogando = true;
+
+    // Nível 3: 15 seg p/ ler a frase
+    nivel = 3;
+    tempoLimite = 15;
+
+    // Mostra o botão de pausar
+    let botao = document.getElementById("botao-pausar");
+    botao.textContent = "Pausar";
+    botao.hidden = false;
+
+    // Mistura a ordem das frases
+    frases = misturar(frases);
+
+    indice3 = 0;
+    mostrarFrase();
+}
+
 // Mostra a frase c/ a linha e as 3 figuras em cima
 function mostrarFrase() {
     let item = frases[indice3];
@@ -758,17 +792,21 @@ function mostrarFrase() {
         };
         caixa.appendChild(botao);
     }
+
+    // Começa a contar o tempo
+    iniciarTempo();
 }
 
 // Clicou numa figura: põe o nome na linha e confere
 function escolherFigura(opcao) {
-    // Já respondeu: ignora
-    if (podeResponder === false) {
+    // Já respondeu ou tá pausado: ignora
+    if (podeResponder === false || emPausa === true) {
         return;
     }
 
-    // Só 1 chance: bloqueia os cliques
+    // Só 1 chance: bloqueia os cliques e para o tempo
     podeResponder = false;
+    clearInterval(cronometro);
 
     let item = frases[indice3];
 
@@ -805,6 +843,11 @@ function proximaFrase() {
 
 // Fim do nível 3 (a tela final completa vem na 3e)
 function terminarNivel3() {
+    // Acabou: esconde o pausar e limpa o tempo
+    jogando = false;
+    document.getElementById("botao-pausar").hidden = true;
+    document.getElementById("tempo").textContent = "";
+
     document.getElementById("palavra").textContent = "";
     document.getElementById("animal").textContent = "🏆";
     document.getElementById("pergunta").textContent = "Fim do nível 3!";
