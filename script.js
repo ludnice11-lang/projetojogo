@@ -30,6 +30,30 @@ let animais2 = [
     { emoji: "🦥", nome: "BICHO-PREGUIÇA", modelo: "BI_HO-P_E_UIÇA", opcoes: ["C", "R", "G", "S", "L"] }
 ];
 
+// Nível 3 (frases). O ___ é o lugar da palavra q falta
+let frases = [
+    { frase: "O MACACO GOSTA DE ___", resposta: "BANANA",
+      opcoes: [{ emoji: "🍌", nome: "BANANA" }, { emoji: "🥕", nome: "CENOURA" }, { emoji: "🧀", nome: "QUEIJO" }] },
+    { frase: "O COELHO COME ___", resposta: "CENOURA",
+      opcoes: [{ emoji: "🥕", nome: "CENOURA" }, { emoji: "🦴", nome: "OSSO" }, { emoji: "🍯", nome: "MEL" }] },
+    { frase: "O CACHORRO RÓI O ___", resposta: "OSSO",
+      opcoes: [{ emoji: "🦴", nome: "OSSO" }, { emoji: "🍌", nome: "BANANA" }, { emoji: "🥛", nome: "LEITE" }] },
+    { frase: "O GATO COME ___", resposta: "PEIXE",
+      opcoes: [{ emoji: "🐟", nome: "PEIXE" }, { emoji: "🥕", nome: "CENOURA" }, { emoji: "⚽", nome: "BOLA" }] },
+    { frase: "O RATO COME ___", resposta: "QUEIJO",
+      opcoes: [{ emoji: "🧀", nome: "QUEIJO" }, { emoji: "🦴", nome: "OSSO" }, { emoji: "📖", nome: "LIVRO" }] },
+    { frase: "A ABELHA FAZ ___", resposta: "MEL",
+      opcoes: [{ emoji: "🍯", nome: "MEL" }, { emoji: "🥛", nome: "LEITE" }, { emoji: "🥚", nome: "OVO" }] },
+    { frase: "A GALINHA BOTA ___", resposta: "OVO",
+      opcoes: [{ emoji: "🥚", nome: "OVO" }, { emoji: "🍌", nome: "BANANA" }, { emoji: "⚽", nome: "BOLA" }] },
+    { frase: "A VACA DÁ ___", resposta: "LEITE",
+      opcoes: [{ emoji: "🥛", nome: "LEITE" }, { emoji: "🍯", nome: "MEL" }, { emoji: "🐟", nome: "PEIXE" }] },
+    { frase: "O MENINO CHUTA A ___", resposta: "BOLA",
+      opcoes: [{ emoji: "⚽", nome: "BOLA" }, { emoji: "🧀", nome: "QUEIJO" }, { emoji: "🥚", nome: "OVO" }] },
+    { frase: "A MENINA LÊ O ___", resposta: "LIVRO",
+      opcoes: [{ emoji: "📖", nome: "LIVRO" }, { emoji: "🥕", nome: "CENOURA" }, { emoji: "🐟", nome: "PEIXE" }] }
+];
+
 // Posição do animal atual (começa no 0)
 let indice = 0;
 
