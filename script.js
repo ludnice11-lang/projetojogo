@@ -734,6 +734,9 @@ let indice3 = 0;
 function mostrarFrase() {
     let item = frases[indice3];
 
+    // Frase nova: libera os cliques
+    podeResponder = true;
+
     document.getElementById("pergunta").textContent = "Qual figura completa a frase?";
     document.getElementById("mensagem").textContent = "";
     document.getElementById("opcoes").textContent = "";
@@ -743,13 +746,67 @@ function mostrarFrase() {
     area.textContent = item.frase;
     caberNaLinha(area);
 
-    // Figuras em cima, no lugar do desenho do animal (o clique vem na 3c)
+    // Figuras em cima, no lugar do desenho do animal
     let caixa = document.getElementById("animal");
     caixa.textContent = "";
     for (let opcao of misturar(item.opcoes)) {
         let botao = document.createElement("button");
         botao.textContent = opcao.emoji;
         botao.className = "botao-figura";
+        botao.onclick = function () {
+            escolherFigura(opcao);
+        };
         caixa.appendChild(botao);
     }
+}
+
+// Clicou numa figura: põe o nome na linha e confere
+function escolherFigura(opcao) {
+    // Já respondeu: ignora
+    if (podeResponder === false) {
+        return;
+    }
+
+    // Só 1 chance: bloqueia os cliques
+    podeResponder = false;
+
+    let item = frases[indice3];
+
+    // Troca a linha pelo nome da figura
+    let area = document.getElementById("palavra");
+    area.textContent = item.frase.replace("___", opcao.nome);
+    caberNaLinha(area);
+
+    if (opcao.nome === item.resposta) {
+        // Acertou: +1 ponto
+        pontos = pontos + 1;
+        document.getElementById("mensagem").textContent = "Muito bem!";
+    } else {
+        // Errou: +1 erro e mostra a palavra certa
+        erros = erros + 1;
+        document.getElementById("mensagem").textContent = "O certo é " + item.resposta;
+    }
+
+    // Atualiza o placar e espera 2 seg
+    atualizarPlacar();
+    esperaProximo = setTimeout(proximaFrase, 2000);
+}
+
+// Vai p/ a próxima frase ou termina o nível 3
+function proximaFrase() {
+    indice3 = indice3 + 1;
+
+    if (indice3 < frases.length) {
+        mostrarFrase();
+    } else {
+        terminarNivel3();
+    }
+}
+
+// Fim do nível 3 (a tela final completa vem na 3e)
+function terminarNivel3() {
+    document.getElementById("palavra").textContent = "";
+    document.getElementById("animal").textContent = "🏆";
+    document.getElementById("pergunta").textContent = "Fim do nível 3!";
+    document.getElementById("mensagem").textContent = "Pontos: " + pontos + " | Erros: " + erros;
 }
